@@ -1,8 +1,8 @@
-import { type NextApiRequest, type NextApiResponse } from 'next';
 import prisma from '@/lib/prisma';
-import { updateStocks } from '@/utils/api/updateStocks';
 import { addNetWorth } from '@/utils/api/addNetWorth';
 import { incrementTotalInvested } from '@/utils/api/incrementTotalInvested';
+import { updateStocks } from '@/utils/api/updateStocks';
+import { type NextApiRequest, type NextApiResponse } from 'next';
 
 export default async function (req: NextApiRequest, res: NextApiResponse) {
   // remove stock from db
@@ -47,33 +47,22 @@ export default async function (req: NextApiRequest, res: NextApiResponse) {
     }
 
     const updatedUser = await prisma.$transaction(async (tx) => {
-      if (isFullRemoval) {
-        await tx.stock.update({
-          where: {
-            id: stock.id,
-          },
-          data: {
-            amount: 0,
-          },
-        });
-      } else {
-        await tx.stock.update({
-          where: {
-            id: stock.id,
-          },
-          data: {
-            amount: { decrement: parsedAmount },
-            lastPurchase: new Date(),
-            purchases: {
-              create: {
-                date: new Date(),
-                amount: -parsedAmount,
-                price: parseFloat(stock.prevClose.toFixed(2)),
-              },
+      await tx.stock.update({
+        where: {
+          id: stock.id,
+        },
+        data: {
+          amount: { decrement: parsedAmount },
+          lastPurchase: new Date(),
+          purchases: {
+            create: {
+              date: new Date(),
+              amount: -parsedAmount,
+              price: parseFloat(stock.prevClose.toFixed(2)),
             },
           },
-        });
-      }
+        },
+      });
 
       return tx.user.findUnique({
         where: {

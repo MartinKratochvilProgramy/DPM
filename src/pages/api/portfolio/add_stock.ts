@@ -1,8 +1,8 @@
-import { type NextApiRequest, type NextApiResponse } from 'next';
-import { getConversionRate } from '@/utils/client/getConversionRate';
-import { addStock } from '@/utils/api/addStock';
-import fetch from 'node-fetch';
 import { type StockInterface } from '@/types/api/stock';
+import { addStock } from '@/utils/api/addStock';
+import { getConversionRate } from '@/utils/client/getConversionRate';
+import { type NextApiRequest, type NextApiResponse } from 'next';
+import fetch from 'node-fetch';
 
 export default async function (req: NextApiRequest, res: NextApiResponse) {
   try {

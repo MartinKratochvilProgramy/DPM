@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import { DateRange } from '@/types/client/dateRange';
 import { type StockInterface } from '@/types/client/stock';
+import { TimeSeries } from '@/types/client/timeSeries';
 import { formatStocks } from '@/utils/client/formatStocks';
-import { OrderDropDown } from './Stocks/OrderDropdown';
-import { Stock } from './Stocks/Stock';
 import { handleErrors } from '@/utils/client/handleErrors';
 import { sortStocks } from '@/utils/client/sortStocks';
 import { useSession } from 'next-auth/react';
-import { TimeSeries } from '@/types/client/timeSeries';
-import { DateRange } from '@/types/client/dateRange';
+import React, { useState } from 'react';
+import { OrderDropDown } from './Stocks/OrderDropdown';
+import { Stock } from './Stocks/Stock';
 
 interface Props {
   demo: boolean;

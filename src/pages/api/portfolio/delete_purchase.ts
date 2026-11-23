@@ -1,8 +1,8 @@
-import { type NextApiRequest, type NextApiResponse } from 'next';
 import prisma from '@/lib/prisma';
-import { updateStocks } from '@/utils/api/updateStocks';
 import { addNetWorth } from '@/utils/api/addNetWorth';
 import { incrementTotalInvested } from '@/utils/api/incrementTotalInvested';
+import { updateStocks } from '@/utils/api/updateStocks';
+import { type NextApiRequest, type NextApiResponse } from 'next';
 
 export default async function (req: NextApiRequest, res: NextApiResponse) {
   // remove stock from db
