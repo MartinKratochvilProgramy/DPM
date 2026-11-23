@@ -48,15 +48,12 @@ export default async function (req: NextApiRequest, res: NextApiResponse) {
 
     const updatedUser = await prisma.$transaction(async (tx) => {
       if (isFullRemoval) {
-        await tx.purchase.deleteMany({
-          where: {
-            stockId: stock.id,
-          },
-        });
-
-        await tx.stock.delete({
+        await tx.stock.update({
           where: {
             id: stock.id,
+          },
+          data: {
+            amount: 0,
           },
         });
       } else {
